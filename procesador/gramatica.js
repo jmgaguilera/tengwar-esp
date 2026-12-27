@@ -602,6 +602,7 @@ function ReglaDiptDecreciente(vocales) {
         function(tokens, tokens_consumidos) {
           return tokens.length >= 3 &&
                  tokens[0].esVocal() &&
+                 tokens[0].tipo !== 'VOCAL_CON_DIERESIS' && // la ü solo forma diptongos crecientes
                 ((['I', 'i', 'u', 'U'].indexOf(tokens[1].texto) >= 0) ||
                  ((['Y','y'].indexOf(tokens[1].texto) >= 0) && !tokens[2].esVocal())); // posible y griega vocálica
         },
